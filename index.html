@@ -511,7 +511,7 @@ function buildIndex(){const m=new Map();for(const e of S.log){const k=e.a+'|'+e.
 const lastOf=(a,t)=>LI.get(a.id+'|'+t.id);
 // Plain water mop: which tasks count as mopping, and how many more regular mops in this area before the plain water one
 // (0 = this one is it). Counted from the history since it was turned on, or since the last plain water mop. Null when off.
-const isMop=t=>/\bmop/i.test(t.n||'');
+const isMop=t=>/\bmop/i.test(t.n||'')&&!/\bdust[\s-]*mop/i.test(t.n||'');
 function pwNext(a,t){const w=P().pw;if(!w||!w.on||!isMop(t))return null;let k=0;
  for(const e of S.log)if(e.a==a.id&&e.t==t.id&&e.at>=(w.from||0))k=e.v?0:k+1;
  return Math.max(0,(+w.n||4)-1-k)}
@@ -693,7 +693,7 @@ function vRounds(){
 // The checklist rows for one area or sub area
 // Early tasks first, then anytime, then later ones (otherwise in their saved order)
 // "Plain water" on a mop when this one is it, or on one already done that way today
-const pwTag=(a,t,s)=>(s.done?!!s.last.v:pwNext(a,t)===0)?'<span class="tag">Plain water</span>':'';
+const pwTag=(a,t,s)=>isMop(t)&&(s.done?!!s.last.v:pwNext(a,t)===0)?'<span class="tag">Plain water</span>':'';
 const whenTag=(t,s)=>t.w&&!s.done?`<span class="tag wh${t.w=='early'&&s.due&&pastEarly()?' lt':''}">${WN[t.w]}</span>`:'';
 // When a task was last done. For weekly and monthly tasks it is a button: tap it to log another time you did it (see againDlg).
 const lastChip=(a,t,s)=>{const x=dOf(s.last.at)==tdy()?tm(s.last.at):sd(dOf(s.last.at));
