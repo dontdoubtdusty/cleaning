@@ -287,7 +287,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
  #rep .foot{margin-top:24px;color:#666;font-size:9pt}
 }
 @media(prefers-reduced-motion:reduce){*,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f7ae0"/><circle cx="16" cy="16" r="12.2" fill="#dcefff"/><circle cx="16" cy="16" r="10.6" fill="#4aa8ff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcefff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcefff"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.48.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f7ae0"/><circle cx="16" cy="16" r="12.2" fill="#dcefff"/><circle cx="16" cy="16" r="10.6" fill="#4aa8ff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcefff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcefff"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.49.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
 <script>
@@ -415,6 +415,9 @@ const MIGRATIONS=[
  // v16: guides and tools per property (p.guides, p.tools). The feature was removed in 0.48.0; this stays so the
  // migration count still lines up on devices that already ran it. The two lists are unused.
  S=>{S.props.forEach(p=>{if(!Array.isArray(p.guides))p.guides=[];if(!Array.isArray(p.tools))p.tools=[]})},
+ // v17: a log entry can carry e.nd ('YYYY-MM-DD'): when a weekly or monthly task was finished late and the usual day was kept,
+ // that is the day it comes due next. Entries without it count from the day they were done, so nothing to change in saved data.
+ S=>{},
 ];
 function migrate(){S.set=S.set||{};for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length;ensureGen();if(!S.props.some(p=>p.id==S.set.prop))S.set.prop=S.props[0].id;prune()}
 function load(){try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}if(!S)S=seed();migrate()}
@@ -517,9 +520,13 @@ function pwNext(a,t){const w=P().pw;if(!w||!w.on||!isMop(t))return null;let k=0;
  return Math.max(0,(+w.n||4)-1-k)}
 const entry=(a,t)=>{const e={id:uid('e'),a:a.id,t:t.id,p:P().id,at:Date.now()};if(t.id!='fin'&&pwNext(a,t)===0)e.v='Plain water';return e};
 // When a task done on `last` comes due again
-function nextDue(f,last){const d=dOf(last.at);return f=='daily'?addDays(d,1):f=='weekly'?addDays(d,7):f=='monthly'?addMonths(d,1):null}
+function nextDue(f,last){if(last.nd)return last.nd;const d=dOf(last.at);return f=='daily'?addDays(d,1):f=='weekly'?addDays(d,7):f=='monthly'?addMonths(d,1):null}
 function isDue(f,last){if(f=='need')return false;if(!last)return true;
  return tdy()>=nextDue(f,last)}
+// For an overdue weekly or monthly task: the day it would come due next if its usual day is kept (counted from the day it was due,
+// not from today). Null when the task isn't late, or when that day has already passed too.
+function keepDay(a,t){if(t.f!='weekly'&&t.f!='monthly')return null;const l=lastOf(a,t);if(!l)return null;const nd=nextDue(t.f,l);if(nd>=tdy())return null;
+ const k=t.f=='weekly'?addDays(nd,7):addMonths(nd,1);return k>tdy()?k:null}
 // State of one task in one area right now
 // An area marked clean for the day: a log entry with t 'fin' and sk = names of the tasks skipped then.
 // Whatever was still due in it (or in its parent area) stops being due until tomorrow.
@@ -876,7 +883,8 @@ function vMore(){
 // =====================================================================
 // Check a task off (or undo it)
 function tick(aid,tid,on,quiet){const a=areaById(aid),t=a&&tasksOf(a).find(x=>x.id==tid);if(!t)return;buildIndex();
- if(on){const before=prog([a]).due,all=prog(P().areas).due;S.log.push(entry(a,t));buildIndex();save();
+ if(on){const k=keepDay(a,t);if(k){R();lateDlg(a,t,k,quiet);return}
+  const before=prog([a]).due,all=prog(P().areas).due;S.log.push(entry(a,t));buildIndex();save();
   if(quiet)return;const after=prog([a]).due,allNow=prog(P().areas).due;R();
   if(all>0&&allNow==0)setTimeout(confetti,80);else if(before>0&&after==0)toast('Done: '+a.n)}
  else{const e=lastOf(a,t);if(!e)return;const j=S.log.indexOf(e);S.log.splice(j,1);save();R();
@@ -916,6 +924,14 @@ function againDlg(aid,tid){const a=areaById(aid),t=a&&tasksOf(a).find(x=>x.id==t
    let j=S.log.findIndex(x=>x.at>e.at);if(j<0)j=S.log.length;S.log.splice(j,0,e);buildIndex();save();R();
    toast('Done: '+t.n+'. Next due '+sd(nextDue(t.f,e)),()=>{S.log=S.log.filter(x=>x.id!=e.id);save();R()})}],['Cancel','g bd',null]],
   `<div class="dform"><div class="dates"><label class="mu">Day<input type="date" data-k="d" value="${tdy()}" max="${tdy()}"></label></div></div>`)}
+// An overdue weekly or monthly task was just ticked: keep its usual day (k) for the next one, or count from today.
+// The history always shows the real day it was done; only the next due day differs.
+function lateDlg(a,t,k,quiet){const fin=nd=>{const all=prog(P().areas).due,e=entry(a,t);if(nd)e.nd=nd;S.log.push(e);buildIndex();save();R();
+   const msg='Done: '+t.n+'. Next due '+sd(nextDue(t.f,e));
+   if(!quiet&&all>0&&prog(P().areas).due==0)setTimeout(confetti,80);
+   else toast(msg,()=>{S.log=S.log.filter(x=>x.id!=e.id);save();R()})};
+ openDlg('Done late',t.n+' · '+(a.n||'Untitled')+' · was due '+sd(nextDue(t.f,lastOf(a,t))),
+  [['Next due '+sd(k)+', keep the usual day','',()=>fin(k)],['Next due '+sd(nextDue(t.f,{at:Date.now()}))+', count from today','g bd',()=>fin('')],['Cancel','g bd',null]])}
 // The standing note on an area (directions, codes, where things are). Removing one can be undone.
 function areaNoteDlg(id){const a=areaById(id);if(!a)return;const old=a.note||'';
  openDlg('Area note',a.n||'Untitled area',[['Save note','',v=>{v=(v||'').trim();if(v==old)return;if(v)a.note=v;else delete a.note;save();R();
@@ -977,7 +993,8 @@ const ACT={
  flag:d=>{const a=areaById(d.ar),t=a&&tasksOf(a).find(x=>x.id==d.tk);if(!t)return;buildIndex();const p=P(),k=a.id+'|'+t.id;p.flags=p.flags||{};
   if(flagAt(a,t)){const was=p.flags[k];delete p.flags[k];save();R();toast('Cleared: '+t.n,()=>{p.flags[k]=was;save();R()})}
   else{p.flags[k]=Date.now();save();R();toast('Needed: '+t.n,()=>{delete p.flags[k];save();R()})}},
- tick1:d=>{tick(d.ar,d.tk,true,true);R();toast('Done: '+eTask({a:d.ar,t:d.tk}))},
+ tick1:d=>{buildIndex();const a=areaById(d.ar),t=a&&tasksOf(a).find(x=>x.id==d.tk);if(a&&t&&keepDay(a,t)){tick(d.ar,d.tk,true,true);return}
+  tick(d.ar,d.tk,true,true);R();toast('Done: '+eTask({a:d.ar,t:d.tk}))},
  allDone:d=>{const a=areaById(d.ar);if(!a)return;buildIndex();const ids=[],all=prog(P().areas).due;
   leaf(a).forEach(x=>tasksOf(x).forEach(t=>{if(st(x,t).due){const e=entry(x,t);S.log.push(e);ids.push(e.id)}}));
   save();R();buildIndex();if(all>0&&prog(P().areas).due==0)setTimeout(confetti,80);
