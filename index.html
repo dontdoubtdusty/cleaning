@@ -43,6 +43,8 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .ln{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:3px 0}.ln span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ln b{font-weight:600;white-space:nowrap}
 .tag.wh{color:var(--mu);background:color-mix(in srgb,var(--mu) 13%,transparent)}.tag.wh.lt{color:var(--wn);background:color-mix(in srgb,var(--wn) 15%,transparent)}
 .tag.sk{color:var(--mu);background:color-mix(in srgb,var(--mu) 15%,transparent)}
+.pwl{margin:8px 0 4px}.pwl>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;font-weight:700;cursor:pointer;list-style:none}.pwl>summary::-webkit-details-marker{display:none}.pwl[open]>summary svg{transform:rotate(90deg)}.pwr{gap:10px;padding:4px 0}.pwn{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}.pwn .mu{font-size:13px}
+.pwt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s}.pwt.prs{transform:scale(.92)}
 .tag{flex:none;font-size:10px;font-weight:800;letter-spacing:.4px;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent);border-radius:99px;padding:3px 8px;text-transform:uppercase}
 .tag.low{color:var(--neg);background:color-mix(in srgb,var(--neg) 13%,transparent)}
 .bar{height:8px;background:var(--fld);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pc),var(--pc2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
@@ -290,7 +292,7 @@ body.dragmode{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* Narrow phones (2026-12-12): card columns shrink to fit a 320 px wide screen; the title keeps clear of the gear */
 .view,#peek>.view{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 @media(max-width:380px){.top .tt{padding:0 56px 0 8px}}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f7ae0"/><circle cx="16" cy="16" r="12.2" fill="#dcefff"/><circle cx="16" cy="16" r="10.6" fill="#4aa8ff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcefff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcefff"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.54.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f7ae0"/><circle cx="16" cy="16" r="12.2" fill="#dcefff"/><circle cx="16" cy="16" r="10.6" fill="#4aa8ff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#dcefff" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#dcefff"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.55.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
 <script src="guard.js"></script>
@@ -522,10 +524,11 @@ function ensureGen(){S.props.forEach(p=>{if(!p.areas.some(a=>a.gen))p.areas.push
 function buildIndex(){const m=new Map();for(const e of S.log){const k=e.a+'|'+e.t,p=m.get(k);if(!p||e.at>p.at)m.set(k,e)}LI=m}
 const lastOf=(a,t)=>LI.get(a.id+'|'+t.id);
 // Plain water mop: which tasks count as mopping, and how many more regular mops in this area before the plain water one
-// (0 = this one is it). Counted from the history since it was turned on, or since the last plain water mop. Null when off.
+// (0 = this one is it). Counted from the history since it was turned on, since the count was last restarted for this
+// mop (p.pwr {'areaId|taskId': ms}, optional), or since the last plain water mop. Null when off.
 const isMop=t=>/\bmop/i.test(t.n||'')&&!/\bdust[\s-]*mop/i.test(t.n||'');
-function pwNext(a,t){const w=P().pw;if(!w||!w.on||!isMop(t))return null;let k=0;
- for(const e of S.log)if(e.a==a.id&&e.t==t.id&&e.at>=(w.from||0))k=e.v?0:k+1;
+function pwNext(a,t){const w=P().pw;if(!w||!w.on||!isMop(t))return null;let k=0;const from=Math.max(w.from||0,(P().pwr||{})[a.id+'|'+t.id]||0);
+ for(const e of S.log)if(e.a==a.id&&e.t==t.id&&e.at>=from)k=e.v?0:k+1;
  return Math.max(0,(+w.n||4)-1-k)}
 const entry=(a,t)=>{const e={id:uid('e'),a:a.id,t:t.id,p:P().id,at:Date.now()};if(t.id!='fin'&&pwNext(a,t)===0)e.v='Plain water';return e};
 // When a task done on `last` comes due again
@@ -709,7 +712,8 @@ function vRounds(){
 // The checklist rows for one area or sub area
 // Early tasks first, then anytime, then later ones (otherwise in their saved order)
 // "Plain water" on a mop when this one is it, or on one already done that way today
-const pwTag=(a,t,s)=>isMop(t)&&(s.done?!!s.last.v:pwNext(a,t)===0)?'<span class="tag">Plain water</span>':'';
+// Press and hold the tag to restart that mop's count (pwReset).
+const pwTag=(a,t,s)=>isMop(t)&&(s.done?!!s.last.v:pwNext(a,t)===0)?`<span class="tag pwt" data-pw="${a.id}|${t.id}">Plain water</span>`:'';
 const whenTag=(t,s)=>t.w&&!s.done?`<span class="tag wh${t.w=='early'&&s.due&&pastEarly()?' lt':''}">${WN[t.w]}</span>`:'';
 // When a task was last done. For weekly and monthly tasks it is a button: tap it to log another time you did it (see againDlg).
 const lastChip=(a,t,s)=>{const x=dOf(s.last.at)==tdy()?tm(s.last.at):sd(dOf(s.last.at));
@@ -787,10 +791,15 @@ function vSup(){const low=P().sup.filter(isLow);
 // ---- Setup: standard tasks, floors, areas ----
 const freqSel=p=>SEL(p,FREQ,'f');
 // Plain water mop setting, under the standard tasks
+// Every mop task with where its count stands, each with a Restart button, and one to restart them all
+function pwList(){const ms=[];P().areas.forEach(a=>tasksOf(a).filter(isMop).forEach(t=>ms.push({a,t})));if(!ms.length)return '';
+ const where=({a,t})=>{const s=st(a,t);if(s.done&&s.last.v)return 'Plain water done today';const k=pwNext(a,t);return k===0?'Next mop is plain water':`Plain water on the ${nth(k+1)} mop`};
+ return `<details class="pwl" data-o="pwl" ${O.pwl?'open':''}><summary>Each mop’s count (${ms.length})${CHEV}</summary>${ms.map(m=>`<div class="row pwr"><span class="pwn"><span><b>${esc(areaName(m.a))}</b> · ${esc(m.t.n)}</span><span class="mu">${where(m)}</span></span><button class="g bd" data-a="pwRe" data-k="${m.a.id}|${m.t.id}">Restart</button></div>`).join('')}</details>
+ ${ms.length>1?`<div class="row"><button class="g bd" data-a="pwReAll">Restart all counts</button></div>`:''}`}
 function pwSet(){const w=P().pw||{},has=P().areas.some(a=>tasksOf(a).some(isMop));
  return `<div class="sec" style="margin-top:16px">Plain water mop</div><label class="chk"><input type="checkbox" ${w.on?'checked':''} data-a="pwOn">Every few mops, mop with plain water</label>
  ${w.on?`<div class="row"><span>Every</span><input type="number" min="2" max="20" step="1" inputmode="numeric" value="${+w.n||4}" data-a="pwN" aria-label="How many mops"><span>mops</span></div>`:''}
- <p class="mu" style="margin:6px 0 0">${has?'Each area counts its own mops. That time, the mop task shows a Plain water tag on Rounds.':'No task here has “mop” in its name, so this won’t show anywhere yet.'}</p>`}
+ ${w.on?pwList():''}<p class="mu" style="margin:6px 0 0">${has?'Each area counts its own mops. That time, the mop task shows a Plain water tag on Rounds. Restart puts a mop back to the start of its count (press and hold its tag on Rounds does the same).':'No task here has “mop” in its name, so this won’t show anywhere yet.'}</p>`}
 function vSetup(){if(EA){const a=areaById(EA);if(a)return vArea(a);EA=null}
  if(EL){const f=P().floors.find(x=>x.id==EL);if(f)return vLayout(f);EL=null}
  let h=propBar()+`<div class="card"><h2>Property</h2><label class="sec">Name</label>${I(PP()+'.n','e.g. the building name')}<p class="mu" style="margin:8px 0 0">Shown at the top of printed reports. Each property has its own floors, areas, standard tasks, supplies and history.</p>${S.props.length>1?`<div class="row" style="margin-top:8px"><button class="x bd" data-a="delProp">Delete this property</button></div>`:''}</div>
@@ -1068,6 +1077,8 @@ const ACT={
  props:()=>{openDlg('Properties','',[...S.props.map(p=>[p.n||'Untitled property',p.id==P().id?'':'g bd',()=>switchProp(p.id)]),['Add a property','g bd',addPropDlg],['Cancel','g bd',null]])},
  delProp:()=>{const p=P();openDlg('Delete '+(p.n||'this property')+'?','Its floors, areas, supplies and history are removed from this device. This can’t be undone.',[['Delete property','x bd',()=>{const id=p.id;S.props=S.props.filter(x=>x!==p);S.log=S.log.filter(e=>e.p!=id);S.set.prop=S.props[0].id;EA=EL=MS=null;save();R();scrollTo(0,0);toast('Deleted '+(p.n||'property'))}],['Cancel','g bd',null]])},
  pwOn:(d,el)=>{const p=P();p.pw=p.pw||{n:4,from:0};p.pw.on=el.checked;if(el.checked&&!p.pw.from)p.pw.from=Date.now();save();R()},
+ pwRe:d=>{const x=pwKey(d.k);if(x)pwRestart([d.k],'Restarted '+areaName(x.a))},
+ pwReAll:()=>{const ks=[];P().areas.forEach(a=>tasksOf(a).filter(isMop).forEach(t=>ks.push(a.id+'|'+t.id)));pwRestart(ks,'Restarted all plain water counts')},
  pwN:(d,el)=>{const n=Math.max(2,Math.min(20,parseInt(el.value)||4));P().pw.n=n;save();R()},
  pickOff:()=>{PICK=null;R()},
  pickDel:pickDel,
@@ -1195,7 +1206,7 @@ function goTab(id){if(id==T){scrollTo({top:0,behavior:'smooth'});return}const o=
  const stop=()=>{clearTimeout(tmr);tmr=0};
  // A new touch means the click that ends a long press has passed (some browsers never send it after the redraw)
  document.addEventListener('pointerdown',()=>{eat=false},true);
- document.addEventListener('pointerdown',e=>{const r=row(e);if(!r||PICK||e.button>0||e.target.closest('button'))return;x0=e.clientX;y0=e.clientY;
+ document.addEventListener('pointerdown',e=>{const r=row(e);if(!r||PICK||e.button>0||e.target.closest('button,.pwt'))return;x0=e.clientX;y0=e.clientY;
   tmr=setTimeout(()=>{tmr=0;eat=true;PICK=new Set([r.dataset.pk]);PKT=T;window.Feedback&&Feedback.hap('tick');R()},500)});
  document.addEventListener('pointermove',e=>{if(tmr&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()});
  ['pointerup','pointercancel','scroll'].forEach(t=>addEventListener(t,stop,true));
@@ -1204,6 +1215,26 @@ function goTab(id){if(id==T){scrollTo({top:0,behavior:'smooth'});return}const o=
  document.addEventListener('click',e=>{const r=row(e);if(eat){eat=false;if(r){e.preventDefault();e.stopPropagation();return}}
   if(!PICK||!r)return;e.preventDefault();e.stopPropagation();const k=r.dataset.pk;PICK.has(k)?PICK.delete(k):PICK.add(k);window.Feedback&&Feedback.hap('tick');R()},true);
 })();
+// ---- Press and hold a Plain water tag on Rounds to restart that mop's count ----
+(function(){let tmr=0,x0=0,y0=0;const stop=()=>{if(tmr){clearTimeout(tmr);tmr=0;document.querySelectorAll('.pwt.prs').forEach(x=>x.classList.remove('prs'))}};
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.pwt[data-pw]');if(!g||PICK||DLG||e.button>0)return;x0=e.clientX;y0=e.clientY;g.classList.add('prs');
+  tmr=setTimeout(()=>{tmr=0;g.classList.remove('prs');window.Feedback&&Feedback.hap('tick');pwReset(g.dataset.pw)},500)});
+ document.addEventListener('pointermove',e=>{if(tmr&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)stop()});
+ ['pointerup','pointercancel','scroll'].forEach(t=>addEventListener(t,stop,true));
+ document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.pwt'))e.preventDefault()});
+})();
+// Asks, then restarts one mop's plain water count from now: the tag goes away and the next plain water mop is a full round
+// of mops away. A mop already done as the plain water one today becomes a regular mop. Undo puts both back.
+const pwKey=k=>{const [aid,tid]=k.split('|'),a=areaById(aid),t=a&&tasksOf(a).find(x=>x.id==tid);return t?{a,t}:null};
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+// Restarts the count of each mop given ('areaId|taskId'), from now. A plain water mop done today becomes a regular one.
+// Shows a toast whose Undo puts every count and mop back.
+function pwRestart(keys,msg){const p=P(),was=[];p.pwr=p.pwr||{};
+ keys.forEach(k=>{const x=pwKey(k);if(!x)return;const s=st(x.a,x.t),e=s.done&&s.last.v?s.last:null;was.push([k,p.pwr[k],e]);p.pwr[k]=Date.now();if(e)delete e.v});
+ save();R();toast(msg,()=>{was.forEach(([k,old,e])=>{if(old)p.pwr[k]=old;else delete p.pwr[k];if(e)e.v='Plain water'});save();R()})}
+function pwReset(k){const x=pwKey(k);if(!x)return;const {a,t}=x,n=+(P().pw||{}).n||4,s=st(a,t),done=s.done&&s.last.v;
+ openDlg('Restart plain water count?',`${t.n} · ${areaName(a)}. ${done?'Today’s mop will count as a regular one. ':'Skip plain water this time. '}The ${nth(n)} mop from now will be plain water.`,
+  [['Restart count','',()=>pwRestart([k],'Plain water count restarted')],['Cancel','g bd',null]])}
 // ---- Swipe between tabs: the page and its neighbour move together under your finger ----
 function nbr(dir){if(T=='more')return null;const i=TABS.findIndex(x=>x[0]==T)+dir;return TABS[i]?TABS[i][0]:null}
 function mkPeek(id){let p=document.getElementById('peek');

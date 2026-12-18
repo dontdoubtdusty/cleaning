@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.55.0 (2026-12-18)
+- Setup > Standard tasks lists every mop with where its plain water count stands. Restart one, or all of them at once, to put them back in step.
+- Press and hold a Plain water tag on Rounds to start that mop's count over: the tag goes away and the next plain water mop is a full round of mops away. Undo puts it back.
+
 ## 0.54.0 (2026-12-15)
 - To move a row on a phone, press and hold its dots for a moment before dragging. Scrolling past the dots no longer moves things by accident.
 
