@@ -1,7 +1,7 @@
 # Session log
 
 ## Open reminders
-- [S] Next session (owner 2026-12-20): fix the Connie findings in order of importance. Color bible rules first (root board card), rebuild, then this board's Connie cards top down. Report: `claude/playtests/2026-12-20-contrast-connie-colors.md`.
+- [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -12,4 +12,5 @@
 | 4 | 2026-12-20 | 0.56.0 | Color build 0.56.0: flat stainless steel colors and outline logo, graphite done. Checks pass. | Owner reviews the new colors; commit and push the color build only when asked; then the Android widgets plan (Contrast Connie helps). |
 | 5 | 2026-12-20 | 0.56.0 | Contrast Connie on the color build: claude/playtests/2026-12-20-contrast-connie-colors.md, CONNIE CAN PLAY; new board (claude/board.md, Board.bat) with the findings in order. Color build 0.56.0 committed and pushed (33870cc); new icon installed on the phone. | Next session: fix the Connie findings in order (root board card): color bible rules first, rebuild, then this board's Connie cards top down. |
 | 6 | 2026-12-21 | 0.56.1 | Leaders comparison (all five pillars, speed, coding tricks) covered this app; Catch Up App Upgrade Plan card added to its board with its lines. No app code changed. | Owner decides the rest of the plan's lines (root claude/kit/mobile/catch-up-app-upgrade-plan.md); build approved ones heaviest first after the Connie fixes. |
+| 7 | 2026-12-21 | 0.57.0 | Connie step 3, 0.57.0: warn and danger text tones; 48 px targets with whole task rows; 12 px text incl. map labels; half-filled Started swatch; long names wrap; keyboard reorder and Plain water tag; tick toast with Undo, 10 s. Committed and pushed. | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
 | 6 | 2026-12-21 | 0.56.1 | Connie color fixes 0.56.1: steel Ink fills, Soft steel text, shared focus ring. a11y-check 1 text left (light Delete, small tags card), 0 focus; was 8 text, 5 focus. |
