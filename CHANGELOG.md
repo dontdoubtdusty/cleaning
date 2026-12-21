@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.58.0 (2026-12-21)
+- Mark a supply as **Requested** once you've put in a request for it: from the Running low card on Today or Supplies, or inside the supply. It shows the date you requested it, and requested supplies sort below the ones still to ask for. Counting it up with + clears the mark (the order came in), with Undo.
+- On the map, a room with a weekly or monthly task past due gets orange stripes, closer and redder once it's a week or more late, plus a "+3d" badge with the days.
+
 ## 0.57.0 (2026-12-21)
 - Ticking a task on Rounds now says so ("Mop done") with an **Undo**. Undo stays 10 seconds instead of 5, and waits while your finger or keyboard is on it.
 - Buttons, boxes and section headers are at least 48 px, easier to hit with a thumb. A task's whole row ticks it, not only its name. The Daily header was 20 px tall.

@@ -52,6 +52,11 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .pwt.prs{transform:scale(.92);background-size:100% 100%;transition:transform .15s,background-size .5s linear}
 .tag{flex:none;font-size:12px;font-weight:800;letter-spacing:.2px;color:var(--pt);background:color-mix(in srgb,var(--pc) 13%,transparent);border-radius:99px;padding:3px 8px;text-transform:uppercase}
 .tag.low{color:var(--negt);background:color-mix(in srgb,var(--neg) 13%,transparent)}
+.tag.rq{color:var(--tx);background:var(--fld);border:1px solid var(--bd)}
+.rqb{display:inline-flex;align-items:center;gap:6px;min-height:48px;white-space:nowrap}.rqb svg{width:16px;height:16px}.rqb.on{color:var(--tx);background:var(--fld);border:2px solid var(--tx)}
+.lowr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--bd)}.lowr:first-of-type{border-top:0}.lowr>span{flex:1;min-width:0}.lowr b{display:block}.lowr .mu{display:block;font-size:13px}
+.board path.odp{fill:url(#od1);fill-opacity:.45;stroke:none;pointer-events:none}.board path.odp.od2{fill:url(#od2);fill-opacity:.55}
+.odb{position:absolute;z-index:2;transform:translate(3px,calc(-100% - 3px));font-family:inherit;font-weight:800;font-size:12px;line-height:1;color:#3a1400;background:#ff8a1f;border-radius:3px;padding:3px 5px;pointer-events:none;white-space:nowrap}.odb.od2{color:#fff;background:#b3261e}
 .bar{height:8px;background:var(--fld);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pc),var(--pc2));transition:width .35s cubic-bezier(.2,.8,.2,1)}
 .warn{border-color:var(--wn);background:color-mix(in srgb,var(--wn) 9%,var(--card))}.warn h3{color:var(--wnt)}.warn .row button,.dueall .row button{padding:5px 12px;font-size:13px}
 .bang{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:#9a4f00;color:#fff;font-weight:800;font-size:12px;line-height:1}
@@ -310,7 +315,7 @@ label.chk{min-height:48px}
 .lrow button.x{min-width:48px;flex:none}
 /* Long names wrap to a second line instead of being cut off with "..." (area, supply and room rows) */
 .area>summary b,.sup>summary b,.arow>span{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#6b7a8c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#6b7a8c"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.57.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#6b7a8c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#6b7a8c"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.58.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
 <script src="guard.js"></script>
@@ -442,6 +447,8 @@ const MIGRATIONS=[
  // v17: a log entry can carry e.nd ('YYYY-MM-DD'): when a weekly or monthly task was finished late and the usual day was kept,
  // that is the day it comes due next. Entries without it count from the day they were done, so nothing to change in saved data.
  S=>{},
+ // v18: a supply can be marked as requested (s.rq: when the request went in, in ms; null when not requested).
+ S=>{S.props.forEach(p=>(Array.isArray(p.sup)?p.sup:[]).forEach(s=>{if(s&&typeof s=='object')s.rq=+s.rq>0?+s.rq:null}))},
 ];
 function migrate(){S.set=S.set||{};for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length;ensureGen();if(!S.props.some(p=>p.id==S.set.prop))S.set.prop=S.props[0].id;prune()}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
@@ -601,6 +608,12 @@ const isMove=x=>x.k=='move';                                       // a move-in 
 const kindTxt=x=>isMove(x)?'Move-in':'Tour';
 const tourTxt=x=>kindTxt(x)+(x.t?' '+tmS(x.t):'')+(x.n?' · '+x.n:'');
 const isLow=s=>s.low!=null&&s.q!=null&&s.q<=s.low;
+// Requested supplies: a tag for the rows, and the Requested toggle (a pressed button while a request is in)
+const rqDay=s=>new Date(s.rq).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const rqTag=s=>s.rq?` <span class="tag rq">Requested ${rqDay(s)}</span>`:'';
+const rqBtn=(s,i)=>`<button class="g bd rqb${s.rq?' on':''}" data-a="supRq" data-i="${i}" aria-pressed="${s.rq?'true':'false'}" aria-label="${s.rq?'Requested '+rqDay(s)+', tap to clear':'Mark '+esc(s.n)+' as requested'}">${s.rq?ICK+' Requested':'Requested?'}</button>`;
+// Days the most overdue weekly or monthly task in an area (or its sub areas) is past its due day; 0 when none is
+function odDays(a,od){let n=0;od.forEach(x=>{if(x.a.id==a.id||x.a.par==a.id)n=Math.max(n,Math.round((new Date(tdy()+'T00:00')-new Date(x.nd+'T00:00'))/864e5))});return n}
 // Names for a log entry (falls back to the names saved when an area or task was deleted)
 const eArea=e=>{const a=areaById(e.a);return a?areaName(a):e.an||'Deleted area'};
 const eFloor=e=>{const a=areaById(e.a),f=a&&floorOf(a);return f?f.n:e.fn||''};
@@ -706,7 +719,7 @@ function vToday(){const p=prog(P().areas),od=overdue(),low=P().sup.filter(isLow)
  const odc=od.length?`<div class="card warn"><h3><span><i class="bang">!</i>Overdue</span><span>${od.length}</span></h3>${(ODX?od:od.slice(0,8)).map(x=>`<div class="row"><span style="flex:1;min-width:0"><b>${esc(x.t.n)}</b><span class="mu" style="display:block">${floorName(x.a)?esc(floorName(x.a))+' · ':''}${esc(areaName(x.a))} · last done ${sd(dOf(x.l.at))}</span></span><button data-a="tick1" data-ar="${x.a.id}" data-tk="${x.t.id}">Done</button></div>`).join('')}${od.length>8?`<div class="row" style="margin-top:6px"><button class="g bd" data-a="odToggle">${ODX?'Show less':'Show all '+od.length}</button></div>`:''}</div>`:'';
  const wets=P().areas.filter(a=>a.wet).sort((x,y)=>x.wet-y.wet);
  const wetc=wets.length?`<div class="card"><h3><span>Wet floor signs out</span><span>${wets.length}</span></h3>${wets.map(a=>{const f=floorOf(a);return `<div class="row"><span style="flex:1;min-width:0"><b>${esc(areaName(a))}</b><span class="mu" style="display:block">${f?esc(f.n)+' · ':''}out since ${wetWhen(a)}</span></span><button data-a="wet" data-id="${a.id}">Picked up</button></div>`}).join('')}</div>`:'';
- const lowc=low.length?`<div class="card warn"><h3><span><i class="bang">!</i>Running low</span><span>${low.length}</span></h3>${low.map(s=>`<div class="ln"><span>${esc(s.n)}${s.w?` <span class="mu">· ${esc(s.w)}</span>`:''}</span><b class="neg">${s.q} ${esc(s.u)}</b></div>`).join('')}<div class="row" style="margin-top:6px"><button class="g bd" data-a="tab" data-id="sup">Supplies</button></div></div>`:'';
+ const lowc=low.length?`<div class="card warn"><h3><span><i class="bang">!</i>Running low</span><span>${low.length}</span></h3>${lowRows(low)}<div class="row" style="margin-top:6px"><button class="g bd" data-a="tab" data-id="sup">Supplies</button></div></div>`:'';
  const floors=P().floors.filter(f=>areasOn(f).length).map(f=>{const q=prog(areasOn(f));
   return `<button class="flr" data-a="goFloor" data-id="${f.id}"><span>${esc(f.n)}${bar(q.done,q.tot)}</span><b class="${q.tot&&!q.due?'pos':''}">${q.done}/${q.tot}</b><i>${CHEV}</i></button>`}).join('');
  return hello()+propBar()+welcome+bk+roundCard()+wetc
@@ -801,13 +814,15 @@ function buildReport(){const r=logRange(),L=inRange(r),days=[...new Set(L.map(e=
 // Places already typed for this property's supplies, offered as suggestions under "Where it's kept" (A to Z, no repeats)
 function supPlaces(){const m=new Map();P().sup.forEach(s=>{const w=(s.w||'').trim();if(w&&!m.has(w.toLowerCase()))m.set(w.toLowerCase(),w)});
  return `<datalist id="supw">${[...m.values()].sort((a,b)=>a.localeCompare(b)).map(w=>`<option value="${esc(w)}"></option>`).join('')}</datalist>`}
+// The Running low list: not yet requested first, each with its count and the Requested toggle
+function lowRows(low){const all=P().sup;return [...low].sort((x,y)=>(x.rq?1:0)-(y.rq?1:0)).map(s=>`<div class="lowr"><span><b>${esc(s.n)}</b><span class="mu">${s.w?esc(s.w)+' · ':''}${s.q} ${esc(s.u)} left${s.rq?' · requested '+rqDay(s):''}</span></span>${rqBtn(s,all.indexOf(s))}</div>`).join('')}
 function vSup(){const low=P().sup.filter(isLow);
- return propBar()+(low.length?`<div class="card warn"><h3><span><i class="bang">!</i>Running low</span><span>${low.length}</span></h3><p class="mu" style="margin:0">${low.map(s=>esc(s.n)).join(', ')}</p></div>`:'')
- +`<div class="card wide"><h2>Supplies</h2><p class="mu" style="margin:0 0 6px">Tap an item to set where it’s kept, its unit, and when to warn you it’s running low.</p>${P().sup.map((s,i)=>`<details class="sup" data-o="s${s.id}" ${O['s'+s.id]&&!PICK?'open':''}><summary data-pk="${s.id}" class="${PICK&&PICK.has(s.id)?'pkd':''}">${PICK?`<span class="pk">${PICK.has(s.id)?ICK:''}</span>`:''}<div><b>${esc(s.n||'Untitled')}</b><span class="mu">${s.w?esc(s.w):s.q==null?'Not counted yet':''}${isLow(s)?' <span class="tag low">Low</span>':''}</span></div>
+ return propBar()+(low.length?`<div class="card warn"><h3><span><i class="bang">!</i>Running low</span><span>${low.length}</span></h3>${lowRows(low)}</div>`:'')
+ +`<div class="card wide"><h2>Supplies</h2><p class="mu" style="margin:0 0 6px">Tap an item to set where it’s kept, its unit, and when to warn you it’s running low.</p>${P().sup.map((s,i)=>`<details class="sup" data-o="s${s.id}" ${O['s'+s.id]&&!PICK?'open':''}><summary data-pk="${s.id}" class="${PICK&&PICK.has(s.id)?'pkd':''}">${PICK?`<span class="pk">${PICK.has(s.id)?ICK:''}</span>`:''}<div><b>${esc(s.n||'Untitled')}</b><span class="mu">${s.w?esc(s.w):s.q==null?'Not counted yet':''}${isLow(s)?' <span class="tag low">Low</span>':''}${rqTag(s)}</span></div>
    ${PICK?'':`<div class="stp"><button data-a="qty" data-i="${i}" data-d="-1" aria-label="One less">-</button><b class="${isLow(s)?'lw':''}">${s.q==null?'--':s.q}</b><button data-a="qty" data-i="${i}" data-d="1" aria-label="One more">+</button></div>`}</summary>
    <div class="sbody"><label>Name${I(`${PP()}.sup.${i}.n`)}</label><label>Where it’s kept${I(`${PP()}.sup.${i}.w`,'e.g. Floor 1 closet').replace('<input ','<input list="supw" autocomplete="off" ')}</label>
    <div class="g3"><label>Count${I(`${PP()}.sup.${i}.q`,'--','qty')}</label><label>Unit${I(`${PP()}.sup.${i}.u`,'bottles')}</label><label>Warn at${I(`${PP()}.sup.${i}.low`,'--','qty')}</label></div>
-   <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="x" data-a="delSup" data-i="${i}">Delete</button></div></div></details>`).join('')}
+   <div class="row" style="margin-top:8px;justify-content:space-between">${rqBtn(s,i)}<button class="x" data-a="delSup" data-i="${i}">Delete</button></div></div></details>`).join('')}
   ${supPlaces()}<div class="row" style="margin-top:10px"><input type="text" id="sn" placeholder="New supply"><button data-a="addSup">Add</button></div>${flash()}</div>`}
 
 // ---- Setup: standard tasks, floors, areas ----
@@ -861,7 +876,7 @@ function board(f,edit){const as=areasOn(f),marks=f.marks||[];let pg='',sh='',ov=
  const ys=as.filter(a=>a.lay).flatMap(a=>[a.lay.y,a.lay.y+a.lay.h]).concat(marks.flatMap(m=>[Math.floor(m.y-.5),Math.ceil(m.y+.5)]));
  const oy=edit||!ys.length?0:Math.max(0,Math.min(...ys)),rows=edit?ROWS:Math.max(2,Math.min(ROWS,Math.max(...ys,2))-oy);
  for(let y=0;y<=rows;y++)for(let x=0;x<=COLS;x++)pg+=`<circle cx="${x*PEG}" cy="${y*PEG}" r="${edit?1:.7}"/>`;
- const sw=DRAG&&DRAG.swap,RC=roomColors(as);
+ const sw=DRAG&&DRAG.swap,RC=roomColors(as),OD=edit?[]:overdue();
  as.forEach(a=>{const dr=DRAG&&DRAG.id==a.id,sb=sw&&sw.b==a.id,L=dr?DRAG.L:sb?sw.BL:a.lay;if(!L)return;
   const lrv=bigRect(L),vt=lrv.h>lrv.w,tcls=(vt?' vt':'')+((vt?lrv.w==1||lrv.h<=2:lrv.h==1||lrv.w<=2)?' sm':''),d='M'+polyOf(L).map(([x,y])=>x*PEG+' '+(y-oy)*PEG).join('L')+'Z',lr=bigRect(L),box=`left:${pct(lr.x,COLS)};top:${pct(lr.y-oy,rows)};width:${pct(lr.w,COLS)};height:${pct(lr.h,rows)}`;
   if(edit){const sel=LSEL==a.id;
@@ -869,14 +884,16 @@ function board(f,edit){const as=areasOn(f),marks=f.marks||[];let pg='',sh='',ov=
    ov+=`<div class="rl lt${tcls}" data-lt="${a.id}" style="${box};--rc:${RC.get(a.id)}"><span>${esc(a.n||'Untitled')}</span>${Math.min(lr.w,lr.h)>1&&Math.max(lr.w,lr.h)>2?`<small>${L.w} x ${L.h}</small>`:''}</div>`;
    if(sel){hd+=`<i class="hd" data-hd="size" data-id="${a.id}" style="left:${pct(L.x+L.w,COLS)};top:${pct(L.y+L.h,rows)}" title="Drag to resize"></i>`;
     if(L.cut){const [nx,ny]=notchOf(L);hd+=`<i class="hd cut" data-hd="cut" data-id="${a.id}" style="left:${pct(nx,COLS)};top:${pct(ny,rows)}" title="Drag to change the L"></i>`}}}
-  else{const q=prog([a]),cls=!q.tot?'idle':!q.due?'ok':q.done?'part':'due';
+  else{const q=prog([a]),cls=!q.tot?'idle':!q.due?'ok':q.done?'part':'due',odn=odDays(a,OD),odc=odn>=7?'od2':odn>0?'od1':'';
    sh+=`<path d="${d}" style="fill:${RC.get(a.id)}" class="${cls}${MS==a.id?' sel':''}"/>`;
+   // Overdue rooms get stripes over their color: wide apart for up to a week late, close together past that, plus a "+3d" badge
+   if(odc){sh+=`<path d="${d}" class="odp ${odc}"/>`;ov+=`<span class="odb ${odc}" style="left:${pct(lr.x,COLS)};top:${pct(lr.y+lr.h-oy,rows)}">+${odn}d</span>`}
    const tt=toursToday(a)[0];if(tt)ov+=`<span class="tb${isMove(tt)?' mv':''}" style="left:${pct(lr.x+lr.w,COLS)};top:${pct(lr.y-oy,rows)}">${isMove(tt)?BOX:CLK}${tt.t?tmS(tt.t).replace(/\s?[AP]M$/i,''):kindTxt(tt)}</span>`;
    if(a.wet)ov+=`<span class="wb" style="left:${pct(lr.x+lr.w,COLS)};top:${pct(lr.y+lr.h-oy,rows)}">${WET}</span>`;
-   ov+=`<button class="rl ${cls}${tcls}" data-a="selArea" data-id="${a.id}" style="${box};--rc:${RC.get(a.id)}" aria-label="${esc(a.n)}: ${q.done} of ${q.tot} done${a.wet?', wet floor sign out':''}"><span>${esc(a.n||'Untitled')}</span><em>${!q.tot?'':!q.due?ICK:q.done+'/'+q.tot}</em></button>`}});
+   ov+=`<button class="rl ${cls}${tcls}" data-a="selArea" data-id="${a.id}" style="${box};--rc:${RC.get(a.id)}" aria-label="${esc(a.n)}: ${q.done} of ${q.tot} done${odn?', '+odn+' day'+(odn==1?'':'s')+' overdue':''}${a.wet?', wet floor sign out':''}"><span>${esc(a.n||'Untitled')}</span><em>${!q.tot?'':!q.due?ICK:q.done+'/'+q.tot}</em></button>`}});
  marks.forEach(m=>{const dr=DRAG&&DRAG.mk==m.id,x=dr?DRAG.x:m.x,y=dr?DRAG.y:m.y;
   ov+=`<${edit?'div':'span'} class="mk${dr?' drag':''}" ${edit?`data-mk="${m.id}"`:''} style="left:${pct(x,COLS)};top:${pct(y-oy,rows)}">${esc(m.n||'Label')}</${edit?'div':'span'}>`});
- return `<div class="board${edit?' edit':''}" style="aspect-ratio:${COLS}/${rows};--rows:${rows}"><svg viewBox="0 0 ${COLS*PEG} ${rows*PEG}" preserveAspectRatio="none" aria-hidden="true"><g class="pegs">${pg}</g>${sh}</svg>${ov}${hd}</div>`}
+ return `<div class="board${edit?' edit':''}" style="aspect-ratio:${COLS}/${rows};--rows:${rows}"><svg viewBox="0 0 ${COLS*PEG} ${rows*PEG}" preserveAspectRatio="none" aria-hidden="true">${edit?'':'<defs><pattern id="od1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="14" fill="#ff8a1f"/></pattern><pattern id="od2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="#ff5a36"/></pattern></defs>'}<g class="pegs">${pg}</g>${sh}</svg>${ov}${hd}</div>`}
 function vMap(){let h='',any=false;
  P().floors.forEach(f=>{const as=areasOn(f);if(!as.length)return;any=true;const q=prog(as),sel=as.find(a=>a.id==MS);
   h+=`<div class="flh" id="fl-${f.id}"><h2>${esc(f.n)}</h2><span>${q.done}/${q.tot} done</span></div><div class="card wide map">${board(f)}</div>${sel?areaCard(sel,1):''}`});
@@ -1071,8 +1088,11 @@ const ACT={
  delEntry:d=>{const j=S.log.findIndex(e=>e.id==d.id);if(j<0)return;const [e]=S.log.splice(j,1),jb=P().jobs.find(x=>x.e==e.id),jd=jb&&jb.done;if(jb){jb.done=null;delete jb.e}save();R();
   toast('Deleted “'+eTask(e)+'”',()=>{S.log.splice(Math.min(j,S.log.length),0,e);if(jb){jb.done=jd;jb.e=e.id}save();R()})},
  // supplies
- qty:d=>{const s=P().sup[+d.i];if(!s)return;s.q=Math.max(0,(s.q==null?0:s.q)+(+d.d));save();R()},
- addSup:()=>{const el=document.getElementById('sn'),n=el.value.trim();if(!n){toast('Enter a name first');return}const s={id:uid('s'),n,q:null,u:'',low:null,w:''};P().sup.push(s);O['s'+s.id]=1;FL='Added '+n;save();R();FL=''},
+ qty:d=>{const s=P().sup[+d.i];if(!s)return;s.q=Math.max(0,(s.q==null?0:s.q)+(+d.d));
+  // Counting up a requested supply means the order came in: the request is cleared (Undo puts it back)
+  if(+d.d>0&&s.rq){const was=s.rq;s.rq=null;save();R();toast('Restocked: '+s.n+' no longer requested',()=>{s.rq=was;save();R()});return}save();R()},
+ supRq:d=>{const s=P().sup[+d.i];if(!s)return;const was=s.rq;s.rq=was?null:Date.now();save();R();toast(was?s.n+': request cleared':s.n+': marked requested',()=>{s.rq=was;save();R()})},
+ addSup:()=>{const el=document.getElementById('sn'),n=el.value.trim();if(!n){toast('Enter a name first');return}const s={id:uid('s'),n,q:null,u:'',low:null,w:'',rq:null};P().sup.push(s);O['s'+s.id]=1;FL='Added '+n;save();R();FL=''},
  delSup:d=>{const i=+d.i,[s]=P().sup.splice(i,1);save();R();toast('Deleted “'+s.n+'”',()=>{P().sup.splice(i,0,s);save();R()})},
  // setup
  addStd:()=>{P().std.push({id:uid('t'),n:''});save();R();const ins=document.querySelectorAll('[data-dl$=".std"] input');ins.length&&ins[ins.length-1].focus()},
