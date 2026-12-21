@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.1 (2026-12-21)
+- Colors follow the new color bible rules: dark mode's steel fills are steel Ink #4f5d6e like light mode, so white text passes (was #6b7a8c, 4.39:1).
+- Steel text in dark mode uses Soft steel #a3b1c2 (room headers were 2.99:1, card headings 3.39:1, the date chip 3.94:1).
+- One shared two-tone focus ring replaces the browser default and the field glows, so it shows on every background.
+
 ## 0.56.0 (2026-12-20)
 - Big Shiny is stainless steel now: steel gray and flat, with no shine or gradients on buttons. The logo and home screen icon are a steel-gray outline, the look for work apps, so it stands apart from the home apps.
 - The floor plan is steel, and rooms use the shared Big apps colors. Done rooms and checks are graphite, the same in every Big app.

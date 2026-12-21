@@ -1,7 +1,7 @@
 # Session log
 
 ## Open reminders
-- [S] Connie findings (2026-12-20, `claude/playtests/2026-12-20-contrast-connie.md`): owner picks which go on the board. Not committed.
+- [S] Next session (owner 2026-12-20): fix the Connie findings in order of importance. Color bible rules first (root board card), rebuild, then this board's Connie cards top down. Report: `claude/playtests/2026-12-20-contrast-connie-colors.md`.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -10,3 +10,5 @@
 | 2 | 2026-12-18 | 0.55.0 | Press and hold a Plain water tag on Rounds to restart that mop's count (per area and task, p.pwr; a plain water mop done today turns regular). Setup > Standard tasks lists every mop's count (fold-out) with Restart each and Restart all counts, for areas out of step; owner turned down linking mops as too fiddly. Undo puts it back. app-check PASS; headless test of hold, restart, undo, done-today case and short tap. | Try it on the phone. Not committed. |
 | 3 | 2026-12-20 | 0.55.0 | Contrast Connie re-run on the current version: CONNIE CAN PLAY; every 2026-12-16 barrier still there, plus new contrast-check findings. Report claude/playtests/2026-12-20-contrast-connie.md. No app code changed. | Owner picks which Connie findings go on the board (12 px text, light-theme chip contrast, touch targets, Move up/down beside drag). |
 | 4 | 2026-12-20 | 0.56.0 | Color build 0.56.0: flat stainless steel colors and outline logo, graphite done. Checks pass. | Owner reviews the new colors; commit and push the color build only when asked; then the Android widgets plan (Contrast Connie helps). |
+| 5 | 2026-12-20 | 0.56.0 | Contrast Connie on the color build: claude/playtests/2026-12-20-contrast-connie-colors.md, CONNIE CAN PLAY; new board (claude/board.md, Board.bat) with the findings in order. Color build 0.56.0 committed and pushed (33870cc); new icon installed on the phone. | Next session: fix the Connie findings in order (root board card): color bible rules first, rebuild, then this board's Connie cards top down. |
+| 6 | 2026-12-21 | 0.56.1 | Connie color fixes 0.56.1: steel Ink fills, Soft steel text, shared focus ring. a11y-check 1 text left (light Delete, small tags card), 0 focus; was 8 text, 5 focus. |
