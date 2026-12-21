@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.57.0 (2026-12-21)
+- Ticking a task on Rounds now says so ("Mop done") with an **Undo**. Undo stays 10 seconds instead of 5, and waits while your finger or keyboard is on it.
+- Buttons, boxes and section headers are at least 48 px, easier to hit with a thumb. A task's whole row ticks it, not only its name. The Daily header was 20 px tall.
+- Room names and counts on the map, tags, the bottom bar and the version are 12 px now, up from 9 to 11.
+- Small labels read more clearly: the time-of-day, skipped, low, late and moved tags, the "!" badge, the flag, the done-today and overdue chips, the Remove button and the Delete links.
+- The map legend's Started swatch is half filled, so it differs from Due by shape, not only by shade.
+- Long names (rooms, supplies like "Microfiber cloths for windows") wrap to a second line instead of being cut off.
+- With a keyboard: rows in Setup move with the up and down arrow keys on their drag handle, and Enter on a Plain water tag asks to restart that mop's count. The tag fills up while you hold it, so you can see the hold working.
+
 ## 0.56.1 (2026-12-21)
 - Colors follow the new color bible rules: dark mode's steel fills are steel Ink #4f5d6e like light mode, so white text passes (was #6b7a8c, 4.39:1).
 - Steel text in dark mode uses Soft steel #a3b1c2 (room headers were 2.99:1, card headings 3.39:1, the date chip 3.94:1).
