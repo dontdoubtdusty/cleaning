@@ -140,6 +140,10 @@ nav.drag .hl{transition:none}
 .view>.flh{display:flex;justify-content:space-between;align-items:baseline;margin:10px 4px -2px;scroll-margin-top:80px}
 .flh h2{margin:0;color:var(--tx)}.flh span{font-weight:800;font-size:13px;color:var(--mu)}
 .area{padding:0}.view>.area{padding-top:5px;scroll-margin-top:80px}
+/* Long area lists (All tasks): the browser skips layout and paint for cards off screen. Sizes are the usual heights,
+   open and closed; once a card has been shown, its real height is remembered. Printing shows every card. */
+details.area{content-visibility:auto;contain-intrinsic-size:auto 80px}details.area[open]{contain-intrinsic-size:auto 400px}
+@media print{details.area{content-visibility:visible}}
 .area>summary{display:flex;align-items:center;gap:12px;padding:14px 16px}
 .area>summary>div{flex:1;min-width:0}.area>summary b{display:block;font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.area>summary .bar{margin-top:7px;height:6px}
 .area>summary>em{flex:none;font-style:normal;font-weight:800;font-size:13px;color:var(--mu)}
@@ -315,10 +319,13 @@ label.chk{min-height:48px}
 .lrow button.x{min-width:48px;flex:none}
 /* Long names wrap to a second line instead of being cut off with "..." (area, supply and room rows) */
 .area>summary b,.sup>summary b,.arow>span{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
-</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#6b7a8c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#6b7a8c"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.58.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
+#tsrch{width:100%}.srt .srl{display:block;font-size:13px}.srt label>span{display:flex;flex-direction:column;min-width:0}
+</style></head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#6b7a8c"/><circle cx="16" cy="16" r="12.2" fill="#fff"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#6b7a8c" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#6b7a8c"/></svg><span><span class="jz">Big Shiny</span> Rounds <span class="ver">v0.59.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header><div class="vclip"><main id="app" class="view"></main></div><nav id="nav"></nav><div id="pickbar" hidden></div><div id="toast" role="status" aria-live="polite"></div><div id="dlg" hidden></div><div id="rep"></div>
+<script>/* Shows the start screen as it looked last time at once, before the app's code has loaded (saved by Guard.snap); the app's first draw replaces it */(function(){try{var q=JSON.parse(localStorage.getItem('cleaning-v1-snap')),d=document.documentElement,v=document.querySelector('.ver');if(q&&v&&q.v==v.textContent){if(q.t)d.dataset.theme=q.t;if(q.s)d.setAttribute('style',q.s);document.body.className=q.b||'';for(var i in q.h){var n=document.getElementById(i);if(n)n.innerHTML=q.h[i]}}}catch(e){}})()</script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
 <script src="guard.js"></script>
+<script src="csv.js"></script>
 <script>
 // =====================================================================
 // 1. CONSTANTS
@@ -364,6 +371,8 @@ let ERET=null;                            // UI-only: where an area editor opene
 let O={},EA=null,EL=null,DLG=null,VIEW='due',MS=null,FL='';// UI-only: open <details>, area / floor map being edited in Setup, open popup, Rounds view (due/all/map), area picked on the map, flash message
 let LR='today',LF='',LT='';               // UI-only: log range and custom dates
 let PICK=null,PKT='';                     // UI-only: things picked to remove, or null: on Rounds a Set of 'area id|task id', on Supplies a Set of supply ids; PKT = the tab it started on
+let SQ='';                                 // UI-only: what is typed in the task search on Rounds
+let AWAY=0;                               // UI-only: days away when the Welcome back card shows (0: hidden)
 let LI=new Map();                         // UI-only: latest log entry for each "area|task", rebuilt on every draw
 
 // A brand-new install starts with the building from the notebook pages
@@ -581,7 +590,10 @@ function st(a,t){const last=lastOf(a,t),today=!!last&&dOf(last.at)==tdy(),fl=t.f
 // (an area split into sub areas counts its sub areas' tasks)
 function prog(areas){let due=0,done=0;new Set(areas.flatMap(leaf)).forEach(a=>tasksOf(a).forEach(t=>{const s=st(a,t);if(s.due)due++;else if(s.today)done++}));return {due,done,tot:due+done}}
 // Weekly and monthly tasks that came due before today
-function overdue(){const L=[],t0=tdy();P().areas.forEach(a=>tasksOf(a).forEach(t=>{if(t.f!='weekly'&&t.f!='monthly')return;const l=lastOf(a,t);if(!l)return;const nd=nextDue(t.f,l);if(nd<t0)L.push({a,t,l,nd})}));return L.sort((x,y)=>x.nd<y.nd?-1:1)}
+// After Welcome back's "Start from today" (P().calm, a date), a task that fell due before that date counts from it:
+// still due, but not overdue (Catch Up S4)
+const calmNd=nd=>{const c=P().calm;return c&&nd&&nd<c?c:nd};
+function overdue(){const L=[],t0=tdy();P().areas.forEach(a=>tasksOf(a).forEach(t=>{if(t.f!='weekly'&&t.f!='monthly')return;const l=lastOf(a,t);if(!l)return;const nd=calmNd(nextDue(t.f,l));if(nd<t0)L.push({a,t,l,nd})}));return L.sort((x,y)=>x.nd<y.nd?-1:1)}
 // The floor picked to focus on today (optional, saved per property), or '' when none. It expires on its own the next day.
 function focusFloor(){const f=P().focus;return f&&f.d==tdy()&&P().floors.some(x=>x.id==f.f)?f.f:''}
 // The section (top-level area) picked within the focus floor, or '' when none. It goes with the focus floor, so it expires with it.
@@ -592,7 +604,7 @@ function focusArea(){const f=P().focus,fo=focusFloor();return fo&&f.a&&P().areas
 function dueNow(){const fl=P().floors.map(f=>f.id),fo=focusFloor(),fa=focusArea(),t0=tdy(),g=new Map(FREQ.map(x=>[x[0],{k:x[0],n:FN[x[0]],xs:[]}]));
  P().areas.filter(a=>!a.par).forEach(top=>{const i=fl.indexOf(top.fl),inF=!!fo&&(top.fl==fo||!!top.gen),inA=!!fa&&top.id==fa,w=inA?-2:inF?-1:i<0?fl.length:i;
   leaf(top).forEach(a=>tasksOf(a).forEach(t=>{const s=st(a,t);if(t.f!='need'&&!s.due)return;
-   const l=s.last,od=t.f=='weekly'||t.f=='monthly'?!!l&&nextDue(t.f,l)<t0:false;
+   const l=s.last,od=t.f=='weekly'||t.f=='monthly'?!!l&&calmNd(nextDue(t.f,l))<t0:false;
    (g.get(t.f)||g.get('daily')).xs.push({a,t,w,inF,inA,od,due:s.due,fl:s.fl,at:t.f=='need'&&s.today&&!s.due?l.at:0})}))});
  g.forEach(x=>x.xs.sort((p,q)=>!!q.fl-!!p.fl||p.w-q.w||WO[p.t.w||'']-WO[q.t.w||'']||q.od-p.od));
  return [...g.values()].filter(x=>x.xs.length)}
@@ -713,6 +725,10 @@ function dueCard(){if(!DUX)return '';const gs=dueNow(),fo=focusFloor(),fa=focusA
   +(aa?focusCard('qfA','Focus section',aa.n||'Untitled',part(x=>x.inA)):'')
   +(ff?focusCard('qfF','Focus floor',aa?ff.n+' · other sections':ff.n,part(x=>x.inF&&!x.inA)):'')
   +rest.map(g=>`<details class="card wide dueall dcard" data-o="q${g.k}" ${O['q'+g.k]??(g.k=='daily')?'open':''}><summary><span>${fo?'<small>Other floors</small>':''}<b>${esc(g.n)}</b></span><span class="ct">${grpCt(g)}</span>${CHEV}</summary>${g.xs.map(dueRow).join('')}</details>`).join('')}
+// ---- Welcome back (Catch Up S4): after 7 or more days away with tasks overdue, one calm card ----
+function awayCheck(){const d=window.Guard&&Guard.away?Guard.away(LS):0;if(d>=7&&overdue().length){AWAY=Math.floor(d);R()}}
+function awayCard(){if(!AWAY)return '';const n=overdue().length;if(!n){AWAY=0;return ''}
+ return `<div class="card wide away"><h3><span>Welcome back</span></h3><p class="mu" style="margin:0 0 12px">It’s been ${AWAY} days. ${plural(n,'weekly or monthly task')} piled up while you were away. Start from today and they’re simply due, not overdue, so you can work through them at your own pace.</p><div class="row"><button data-a="awayStart">Start from today</button><button class="g bd" data-a="awayOff">Not now</button></div></div>`}
 function vToday(){const p=prog(P().areas),od=overdue(),low=P().sup.filter(isLow);
  const welcome=S.set.welcome?`<div class="card wide"><h3><span>Welcome to Big Shiny</span><button class="g" data-a="welcomeOff" aria-label="Dismiss">${ICX}</button></h3><p class="mu" style="margin:0 0 12px">Your building is loaded from your notes. The extra tasks for the restrooms, fitness center, elevators, trash room and sidewalks are starting guesses, so check them in Setup.</p><div class="row"><button data-a="tab" data-id="setup">Check Setup</button></div></div>`:'';
  const bk=needBk()?`<div class="card wide"><h3><span>Back up your rounds?</span></h3><p class="mu" style="margin:0 0 12px">Your history is only saved in this browser unless sync is on, and some browsers clear site data after a while.</p><div class="row"><button data-a="gear">Back up</button><button class="g bd" data-a="bkLater">Later</button></div></div>`:'';
@@ -722,7 +738,7 @@ function vToday(){const p=prog(P().areas),od=overdue(),low=P().sup.filter(isLow)
  const lowc=low.length?`<div class="card warn"><h3><span><i class="bang">!</i>Running low</span><span>${low.length}</span></h3>${lowRows(low)}<div class="row" style="margin-top:6px"><button class="g bd" data-a="tab" data-id="sup">Supplies</button></div></div>`:'';
  const floors=P().floors.filter(f=>areasOn(f).length).map(f=>{const q=prog(areasOn(f));
   return `<button class="flr" data-a="goFloor" data-id="${f.id}"><span>${esc(f.n)}${bar(q.done,q.tot)}</span><b class="${q.tot&&!q.due?'pos':''}">${q.done}/${q.tot}</b><i>${CHEV}</i></button>`}).join('');
- return hello()+propBar()+welcome+bk+roundCard()+wetc
+ return hello()+propBar()+awayCard()+welcome+bk+roundCard()+wetc
   +`<div class="tiles"><div class="tile"><span class="mu">Done today</span><b>${p.done}</b></div>${p.due?`<button class="tile tbtn" data-a="dueToggle" aria-expanded="${DUX}"><span class="mu">Still due</span><b>${p.due}</b><span class="mu tbh">${DUX?'Hide list':'See list'}</span></button>`:'<div class="tile"><span class="mu">Still due</span><b>0</b></div>'}</div>`+dueCard()
   +(inRange([tdy(),tdy()]).length?`<button class="g bd shr" data-a="shareDay">${ICS}Share today’s summary</button>`:'')
   +odc+tourCard()+jobCard()+lowc+`<div class="card"><h2>Floors</h2>${floors||'<p class="mu">No areas yet. Add them in Setup.</p>'}</div>`
@@ -732,9 +748,19 @@ function vToday(){const p=prog(P().areas),od=overdue(),low=P().sup.filter(isLow)
 // Due now / All tasks / Map / By floor
 const viewSeg=()=>`<div class="seg qm wrap">${[['due','Due now'],['all','All tasks'],['map','Map'],['floor','By floor']].map(([v,l])=>`<button class="${(FV?'floor':VIEW)==v?'on':''}" data-a="view" data-v="${v}">${l}</button>`).join('')}</div><div class="row" style="margin:6px 0"><button class="g bd" data-a="hideDone" aria-pressed="${!HIDEDONE}">${HIDEDONE?'Show completed tasks':'Hide completed tasks'}</button></div>`;
 const mapFloors=()=>P().floors.filter(f=>areasOn(f).length);
+// ---- Search tasks across every area (Catch Up S21) ----
+// Matches the task name or its area's name. Each result has its checkbox, so it can be checked off from here.
+// Typing redraws only the results (see the input listener at the end).
+const searchCard=()=>`<div class="card wide"><input type="search" id="tsrch" placeholder="Search tasks in every area" aria-label="Search tasks" value="${esc(SQ)}" autocomplete="off" enterkeyhint="search"><div id="tsrR">${searchList()}</div></div>`;
+function searchHits(q){q=q.trim().toLowerCase();if(!q)return [];const L=[];
+ P().areas.forEach(a=>{const an=areaName(a),f=floorOf(a)||(a.par&&floorOf(areaById(a.par)||{}));tasksOf(a).forEach(t=>{if((t.n||'').toLowerCase().includes(q)||an.toLowerCase().includes(q))L.push({a,t,an,fn:f?f.n:'',s:st(a,t)})})});
+ return L}
+function searchList(){if(!SQ.trim())return '';const L=searchHits(SQ),more=L.length>40;
+ if(!L.length)return '<p class="mu" style="margin:10px 0 0">No task or area matches that.</p>';
+ return `<p class="mu" style="margin:10px 0 4px">${L.length} match${L.length==1?'':'es'}${more?', first 40 shown':''}</p>`+L.slice(0,40).map(({a,t,an,fn,s})=>`<div class="task srt"><label><input type="checkbox" ${s.done?'checked':''} data-a="tick" data-ar="${a.id}" data-tk="${t.id}"><span><span>${esc(t.n)}</span><span class="mu srl">${esc(an)}${fn?' · '+esc(fn):''}</span></span></label>${s.due?'<span class="tag">Due</span>':s.today?'<span class="tag pos">Done</span>':''}</div>`).join('')}
 function vRounds(){
  if(FV){const f=P().floors.find(x=>x.id==FV);if(f)return vFloor(f);FV=null}
- let h=propBar()+roundCard()+viewSeg();
+ let h=propBar()+roundCard()+viewSeg()+searchCard();
  if(VIEW=='map')return h+vMap();
  if(VIEW=='all'||jobsLeft())h+=jobCard();
  // General tasks come first, as one card with no floor heading
@@ -779,7 +805,7 @@ function areaCard(a,map,force){const ks=kids(a),parts=(ks.length?ks:[a]).map(x=>
 function vLog(){const r=logRange(),L=inRange(r),days=[...new Set(L.map(e=>dOf(e.at)))].sort().reverse();
  let h=propBar()+`<div class="card wide"><h2>History</h2><div class="seg qm wrap">${[['today','Today'],['yest','Yesterday'],['7','7 days'],['30','30 days'],['custom','Custom']].map(([v,l])=>`<button class="${LR==v?'on':''}" data-a="range" data-v="${v}">${l}</button>`).join('')}</div>
   ${LR=='custom'?`<div class="dates"><label class="mu">From<input type="date" value="${r[0]}" data-a="lf"></label><label class="mu">To<input type="date" value="${r[1]}" data-a="lt"></label></div>`:''}
-  <div class="row" style="margin-top:10px"><span style="flex:1"><b>${plural(L.filter(isTask).length,'task')}</b> <span class="mu">${r[0]==r[1]?sd(r[0]):sd(r[0])+' to '+sd(r[1])}</span></span><button class="g bd" data-a="shareSum" ${L.length?'':'disabled'}>Share</button><button data-a="print" ${L.length?'':'disabled'}>Print report</button></div></div>`;
+  <div class="row" style="margin-top:10px"><span style="flex:1"><b>${plural(L.filter(isTask).length,'task')}</b> <span class="mu">${r[0]==r[1]?sd(r[0]):sd(r[0])+' to '+sd(r[1])}</span></span><button class="g bd" data-a="shareSum" ${L.length?'':'disabled'}>Share</button><button data-a="print" ${L.length?'':'disabled'}>Print report</button></div>${window.CSV?`<div class="row"><button class="g bd" data-a="histCsv" ${L.length?'':'disabled'}>Download as a spreadsheet (CSV)</button></div>`:''}</div>`;
  if(!days.length)return h+`<div class="card wide"><p class="mu" style="margin:0">Nothing checked off in this range yet.</p></div>`;
  days.forEach(d=>{const es=L.filter(e=>dOf(e.at)==d).reverse();
   h+=`<div class="card"><h3><span>${longDate(d)}</span><span class="mu">${es.filter(isTask).length}</span></h3>${es.map(e=>`<div class="lrow"><span class="tm">${tm(e.at)}</span><div><b>${e.t=='fin'?'Area marked clean':esc(eTask(e))}</b>${e.t=='fin'&&e.sk&&e.sk.length?`<span class="mu">Skipped: ${esc(e.sk.join(', '))}</span>`:''}<span class="mu">${esc(eArea(e))}${eFloor(e)?' · '+esc(eFloor(e)):''}</span>${e.note?`<div class="nt">${esc(e.note)}</div>`:''}</div><button class="nb${e.note?' has':''}" data-a="note" data-id="${e.id}" aria-label="Note">${ICN}</button><button class="x" data-a="delEntry" data-id="${e.id}" aria-label="Delete">${ICX}</button></div>`).join('')}</div>`});
@@ -787,6 +813,9 @@ function vLog(){const r=logRange(),L=inRange(r),days=[...new Set(L.map(e=>dOf(e.
 // A plain-text summary for texting or emailing: per day, the tasks grouped by area, floor by floor, with notes.
 // The summary and printed report show areas marked clean but not what was skipped there (that stays in the app's Log).
 // Task totals count only real tasks; an area marked clean counts as cleaned.
+// The history in the range as a CSV file, one row per check-off (Catch Up S3)
+function histRows([a,b]){return inRange([a,b]).map(e=>[dOf(e.at),tm(e.at),P().n||'',e.a?((areaById(e.a)||{}).gen?'General':eFloor(e)):'One-time tasks',e.a?eArea(e):'',eTask(e),e.v||'',e.note||''])}
+function histCsv(){const r=logRange(),n=CSV.save('big-shiny-history',['Date','Time','Property','Floor','Area','Task','Water','Note'],histRows(r));toast(n?'Downloaded '+plural(n,'row'):'Nothing in this range')}
 function summaryText([a,b]){const L=inRange([a,b]),days=[...new Set(L.map(e=>dOf(e.at)))].sort(),who=(S.set.who||'').trim();
  const out=[`Cleaning summary: ${P().n||'Big Shiny'}`,a==b?longDate(a):longDate(a)+' to '+longDate(b)];if(who)out.push('Completed by '+who);
  out.push(plural(L.filter(isTask).length,'task')+(L.some(e=>e.a)?' done in '+plural(new Set(L.filter(e=>e.a).map(e=>e.a)).size,'area'):' done'));
@@ -1083,7 +1112,8 @@ const ACT={
  range:d=>{LR=d.v;if(LR=='custom'&&!LF){LF=addDays(tdy(),-6);LT=tdy()}R()},
  lf:(d,el)=>{LF=el.value;R()}, lt:(d,el)=>{LT=el.value;R()},
  print:()=>{buildReport();setTimeout(()=>window.print(),50)},
- shareSum:()=>shareSummary(logRange()), shareDay:()=>shareSummary([tdy(),tdy()]),
+ shareSum:()=>shareSummary(logRange()), histCsv:()=>histCsv(),
+ awayStart:()=>{P().calm=tdy();AWAY=0;save();R();toast('Starting from today')}, awayOff:()=>{AWAY=0;R()}, shareDay:()=>shareSummary([tdy(),tdy()]),
  // Deleting a one-time task's history entry puts it back on the list as not done
  delEntry:d=>{const j=S.log.findIndex(e=>e.id==d.id);if(j<0)return;const [e]=S.log.splice(j,1),jb=P().jobs.find(x=>x.e==e.id),jd=jb&&jb.done;if(jb){jb.done=null;delete jb.e}save();R();
   toast('Deleted “'+eTask(e)+'”',()=>{S.log.splice(Math.min(j,S.log.length),0,e);if(jb){jb.done=jd;jb.e=e.id}save();R()})},
@@ -1208,7 +1238,9 @@ function R(){ensureGen();const de=document.documentElement;de.dataset.theme=them
  patch(APP(),(T=='more'?SETTINGS:TABS.find(t=>t[0]==T))[2](),full);
  document.getElementById('gear').classList.toggle('on',T=='more');
  patch(document.getElementById('nav'),`<i class="hl" aria-hidden="true"></i>${TABS.map(t=>`<button class="${T==t[0]?'on':''}"${T==t[0]?' aria-current="page"':''} style="--tc:${TC[t[0]][0]}" data-a="tab" data-id="${t[0]}"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[t[0]]}</svg><span>${t[1]}</span></button>`).join('')}`);
- placeHL(T);navSync()}
+ placeHL(T);navSync();
+ // Snapshot of Today, shown at once on the next open (guard.js)
+ window.Guard&&Guard.snap&&Guard.snap(LS,['app','nav'],()=>T=='today'&&!DLG&&!AWAY&&!PICK)}
 setInterval(()=>{if(S&&DAY&&DAY!=tdy()&&!document.hidden)R()},60000);   // a new day starts while the app is open
 // ---- Nav highlight: a pill behind the active tab's icon that glides between tabs ----
 function hlBox(id){const nav=document.getElementById('nav'),b=nav.querySelector(`button[data-id="${id}"]`);if(!b)return null;const n=nav.getBoundingClientRect(),br=b.getBoundingClientRect(),ic=b.querySelector('.ni'),r=ic?ic.getBoundingClientRect():br;
@@ -1381,6 +1413,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 let KEPT=0;const keepStore=()=>{if(!KEPT&&window.Guard){KEPT=1;Guard.keep()}};
 load();try{if(localStorage.getItem(LS)!=null)keepStore();else window.Guard&&Guard.check()}catch(e){}
 R();
+// Search: typing redraws only the results
+document.addEventListener('input',e=>{if(e.target.id=='tsrch'){SQ=e.target.value;const r=document.getElementById('tsrR');if(r)r.innerHTML=searchList()}});
+// Welcome back after a week or more away
+awayCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)awayCheck()});
 // Sync across devices (sync.js)
 window.CloudSync&&CloudSync.init({app:'cleaning',name:'Big Shiny',key:LS,what:'your rounds',version:()=>MIGRATIONS.length,btn:'',btn2:'g bd',
  card:b=>`<div class="card"><h2>Sync across devices</h2>${b}</div>`,

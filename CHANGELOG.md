@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.59.0 (2026-12-21)
+- Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
+- Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
+- **Search tasks** on Rounds: type part of a task or area name to find it in every area, and check it off right there.
+- **Download as a spreadsheet (CSV)** on Log: the history in the range you picked, one row per check-off, with floor, area, task and notes.
+- **Welcome back** after a week or more away with weekly or monthly tasks overdue: "Start from today" turns the pile into tasks that are simply due, not overdue.
+
+## 0.58.1 (2026-12-21)
+- All tasks scrolls more smoothly: area cards that are off screen are skipped until you scroll to them (the slowest redraws dropped from about 50 to 67 ms to 40 to 48 ms on a slowed-down test phone). Printing still shows every card.
+
 ## 0.58.0 (2026-12-21)
 - Mark a supply as **Requested** once you've put in a request for it: from the Running low card on Today or Supplies, or inside the supply. It shows the date you requested it, and requested supplies sort below the ones still to ask for. Counting it up with + clears the mark (the order came in), with Undo.
 - On the map, a room with a weekly or monthly task past due gets orange stripes, closer and redder once it's a week or more late, plus a "+3d" badge with the days.
