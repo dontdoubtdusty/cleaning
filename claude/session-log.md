@@ -2,7 +2,6 @@
 
 ## Open reminders
 - [S] Phone-test the Small pieces, 0.59.0 (board, Needs testing).
-- [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -17,3 +16,4 @@
 | 6 | 2026-12-21 | 0.56.1 | Connie color fixes 0.56.1: steel Ink fills, Soft steel text, shared focus ring. a11y-check 1 text left (light Delete, small tags card), 0 focus; was 8 text, 5 focus. |
 | 8 | 2026-12-21 | 0.58.0 | Owner request: supplies Requested mark (data v18: s.rq), from the Running low cards and inside a supply, dated, sorts last, + clears it with Undo. Catch Up T6: map stripes for overdue rooms (1-6 days light, 7+ dense) with a +Nd badge and the days in the label. check-requested.js 14 of 14 PASS, app-check gate PASS, bad-shape 7/7. Committed and pushed (dc6f378). | Owner: phone-test (board card). |
 | 9 | 2026-12-21 | 0.59.0 | 0.59.0 live: search tasks, history CSV, Welcome back, weak-signal opening, snapshot (Catch Up S1-S4, S21). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
+| 10 | 2026-12-22 | 0.59.1 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (576e961); no app change. | Nothing from this. |
