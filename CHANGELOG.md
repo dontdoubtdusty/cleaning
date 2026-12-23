@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.60.1 (2026-12-23)
+- The app's fonts now come with it instead of from Google, so it looks the same with no connection.
+
 ## 0.60.0 (2026-12-23)
 - New icon: a steel slice with a white sparkle.
 
