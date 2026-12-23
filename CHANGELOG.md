@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.60.0 (2026-12-23)
+- New icon: a steel slice with a white sparkle.
+
 ## 0.59.1 (2026-12-22)
 - If the app is open twice (the installed app and a browser tab, or inside Big Juicy Suite), a change made in one no longer gets wiped out when the other saves: each picks up the other's changes.
 - A backup file that turns out to be broken no longer replaces your data: the restore stops with a message and everything stays as it was.
